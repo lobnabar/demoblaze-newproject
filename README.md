@@ -1,3 +1,4 @@
+
 **Demoblaze Automation Project**
 ![Java](https://img.shields.io/badge/Java-17-orange) ![Selenium](https://img.shields.io/badge/Selenium-4.40.0-green) ![TestNG](https://img.shields.io/badge/TestNG-7.11.0-red) ![Maven](https://img.shields.io/badge/Maven-Build-blue)
 
@@ -143,3 +144,8 @@ Run the full Maven suite.
 Submit a pull request.
 License
 No license has been specified for this repository.
+## CI/CD & Test Execution with Jenkins
+
+This project was executed using a local Jenkins job connected to the `main` branch (`https://github.com/lobnabar/demoblaze-newproject.git`), running the Maven test suite and publishing the test execution report.
+
+![Jenkins Test Execution Result](screenshots/jenkins-test-result.png)

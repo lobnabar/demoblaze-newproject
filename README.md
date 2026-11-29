@@ -148,4 +148,4 @@ No license has been specified for this repository.
 
 This project was executed using a local Jenkins job connected to the `main` branch (`https://github.com/lobnabar/demoblaze-newproject.git`), running the Maven test suite and publishing the test execution report.
 
-![Jenkins Test Execution Result](screenshots/jenkins-test-result.png)
+![Jenkins Test Execution Result](screenshot/jenkins-test-result.png)

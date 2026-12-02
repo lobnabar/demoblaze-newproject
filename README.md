@@ -149,3 +149,20 @@ No license has been specified for this repository.
 This project was executed using a local Jenkins job connected to the `main` branch (`https://github.com/lobnabar/demoblaze-newproject.git`), running the Maven test suite and publishing the test execution report.
 
 ![Jenkins Test Execution Result](screenshot/jenkins-test-result.png)
+---
+
+## 🚀 CI/CD Integration (Jenkins Pipeline)
+
+This automation framework is integrated with **Jenkins** using a Declarative `Jenkinsfile` (Pipeline as Code) to automate test execution and reporting.
+
+### 🔄 Pipeline Workflow
+1. **Checkout Code:** Fetches the latest source code from the GitHub repository.
+2. **Build & Execute Tests:** Compiles the Maven project and runs the TestNG test suite (`mvn clean test`).
+3. **Test Reporting:** Publishes Surefire/JUnit XML test reports inside Jenkins for execution tracking.
+
+### 📊 Latest Pipeline Execution Summary
+* **Status:** ✅ `BUILD SUCCESS` (`Finished: SUCCESS`)
+* **Total Tests Run:** 10
+* **Passed:** 10 | **Failed:** 0 | **Skipped:** 0
+* **Execution Time:** ~10m 43s
+

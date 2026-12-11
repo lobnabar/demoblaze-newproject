@@ -28,10 +28,7 @@ public class SignUpTest extends TestBase {
         signUpPage = new SignUpPage(driver);
 
         // نفذ عملية التسجيل
-        String testUsername = "lobna" + System.currentTimeMillis();
-        String testPassword = "Password@123";
-
-        signUpPage.userSignUp(testUsername, testPassword);
+        signUpPage.userSignUp(TEST_USERNAME, TEST_PASSWORD);
 
         // التحقق من رسالة الـ Alert
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));

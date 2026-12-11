@@ -2,6 +2,7 @@ package pages;
 
 import java.time.Duration;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -77,8 +78,8 @@ public class PlaceOrderPage extends PageBase {
     }
 
 	public void closeConfirmation() {
-		// TODO Auto-generated method stub
-		
+		WebElement okButton = driver.findElement(By.xpath("//button[text()='OK']"));
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+		wait.until(ExpectedConditions.elementToBeClickable(okButton)).click();
 	}
 }
-

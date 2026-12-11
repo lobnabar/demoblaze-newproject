@@ -15,6 +15,8 @@ public class TestBase {
 
     public static WebDriver driver;
     private static final String BASE_URL = "https://www.demoblaze.com/";
+    public static final String TEST_USERNAME = "lobna" + System.currentTimeMillis();
+    public static final String TEST_PASSWORD = "Password@123";
 
     @Parameters({"browser"})
     @BeforeClass

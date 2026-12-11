@@ -10,37 +10,45 @@ import org.testng.annotations.Test;
 import java.time.Duration;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
+import java.util.LinkedHashSet;
 
 public class SearchByCategoriesTest extends TestBase {
 
     private void verifyCategory(String categoryName, List<String> expectedKeywords) {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-        // 1. Click the category link
+        List<String> oldTitles = driver.findElements(By.className("card-title"))
+                .stream()
+                .map(WebElement::getText)
+                .map(String::toLowerCase)
+                .toList();
+
         driver.findElement(By.linkText(categoryName)).click();
 
-        // 2. CRITICAL: Wait for the old products to disappear or for the first product to match the new category
-        // This prevents the "AssertionError" where old data is read as new data.
-        wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(By.className("card-title"), 0));
-        
-        // 3. Small sleep or fluid wait to ensure AJAX call finished (Demoblaze is slow)
-        try { Thread.sleep(1500); } catch (InterruptedException e) { e.printStackTrace(); }
-
-        // 4. Get the fresh list of products
-        List<WebElement> products = driver.findElements(By.className("card-title"));
-
-        // 5. Verify each product
-        for (WebElement product : products) {
-            try {
-                String title = product.getText().toLowerCase();
-                boolean isMatch = expectedKeywords.stream()
-                        .anyMatch(keyword -> title.contains(keyword.toLowerCase()));
-                
-                Assert.assertTrue(isMatch, "Found product '" + title + "' which does not belong in " + categoryName);
-            } catch (StaleElementReferenceException e) {
-                // In case the page refreshed during the loop
-                continue; 
+        wait.until(driver -> {
+            List<WebElement> cards = driver.findElements(By.className("card-title"));
+            if (cards.isEmpty()) {
+                return false;
             }
+
+            Set<String> newTitles = new LinkedHashSet<>();
+            for (WebElement card : cards) {
+                newTitles.add(card.getText().toLowerCase());
+            }
+            return !newTitles.equals(new LinkedHashSet<>(oldTitles));
+        });
+
+        List<WebElement> products = wait.until(
+                ExpectedConditions.visibilityOfAllElementsLocatedBy(By.className("card-title")));
+
+        for (WebElement product : products) {
+            String title = product.getText().toLowerCase();
+            boolean isMatch = expectedKeywords.stream()
+                    .anyMatch(keyword -> title.contains(keyword.toLowerCase()));
+
+            Assert.assertTrue(isMatch,
+                    "Found product '" + title + "' which does not belong in " + categoryName);
         }
     }
 

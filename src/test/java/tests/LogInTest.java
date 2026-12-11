@@ -29,8 +29,8 @@ public class LogInTest extends TestBase {
         homeObject.openLogInPage();
 
         // 3. Perform Login
-        String Username = "lobna" ;
-        String Password = "lobna123";
+        String Username = TEST_USERNAME;
+        String Password = TEST_PASSWORD;
         
         loginPage.userLogin(Username, Password);
         // 4. Verification

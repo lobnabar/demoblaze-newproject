@@ -1,6 +1,6 @@
 
 **Demoblaze Automation Project**
-![Java](https://img.shields.io/badge/Java-17-orange) ![Selenium](https://img.shields.io/badge/Selenium-4.40.0-green) ![TestNG](https://img.shields.io/badge/TestNG-7.11.0-red) ![Maven](https://img.shields.io/badge/Maven-Build-blue)
+![Java](https://img.shields.io/badge/Java-25-orange) ![Selenium](https://img.shields.io/badge/Selenium-4.40.0-green) ![TestNG](https://img.shields.io/badge/TestNG-7.11.0-red) ![Maven](https://img.shields.io/badge/Maven-Build-blue)
 
 A Selenium WebDriver and TestNG automation project for testing the Demoblaze e-commerce website.
 

@@ -3,7 +3,6 @@ package tests;
 import java.time.Duration;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
-import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
@@ -27,16 +26,9 @@ public class AddProductToTheCartTest extends TestBase {
         productPage.AddToCart();
 
         // 3. Handle the pop-up alert
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        Alert alert;
-        try {
-            alert = wait.until(ExpectedConditions.alertIsPresent());
-        } catch (TimeoutException firstTimeout) {
-            productPage.AddToCart();
-            alert = wait.until(ExpectedConditions.alertIsPresent());
-        }
-        alert.accept();
-        
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        wait.until(ExpectedConditions.alertIsPresent()).accept();
+
         homePage.openCartPage();
 
         // 5. Verify the product is in the cart (The wait handles the delay here now!)

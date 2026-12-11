@@ -4,6 +4,7 @@ package tests;
 import java.time.Duration;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.testng.ITestResult;
@@ -26,7 +27,9 @@ public class TestBase {
 
         if (browser.equals("chrome")) {
             WebDriverManager.chromedriver().setup();
-            driver = new ChromeDriver();
+            ChromeOptions options = new ChromeOptions();
+            options.setCapability("unhandledPromptBehavior", "ignore");
+            driver = new ChromeDriver(options);
         }
         else if (browser.equals("firefox")) {
             WebDriverManager.firefoxdriver().setup();

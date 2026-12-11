@@ -1,10 +1,14 @@
 package pages;
 
+import java.time.Duration;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class HomePage extends PageBase {
 
@@ -35,10 +39,10 @@ public class HomePage extends PageBase {
     @FindBy(id = "nameofuser")
     WebElement welcomeLink;
 
-    @FindBy(xpath = "//button[text()='Previous']")
+    @FindBy(css = "#carouselExampleIndicators a[data-slide='prev']")
     WebElement previousBtn;
 
-    @FindBy(xpath = "//button[text()='Next']")
+    @FindBy(css = "#carouselExampleIndicators a[data-slide='next']")
     WebElement nextBtn;
 
     @FindBy(xpath = "//a[text()='Phones']")
@@ -111,10 +115,13 @@ public class HomePage extends PageBase {
         return welcomeLink;	
 	}
     public void clickPreviousSlider() {
-        clickButton(previousBtn);
-}
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.elementToBeClickable(previousBtn)).click();
+    }
+
     public void clickNextSlider() {
-        clickButton(nextBtn);
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.elementToBeClickable(nextBtn)).click();
     }
  // Get active indicator
     public WebElement getActiveIndicatorElement() {

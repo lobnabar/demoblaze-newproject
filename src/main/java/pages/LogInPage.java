@@ -32,8 +32,6 @@ public class LogInPage extends PageBase {
         wait.until(ExpectedConditions.visibilityOf(usernameField));
         sendKeys(usernameField, username);
         sendKeys(passwordField, password);
-        clickButton(logInBtn);
+        wait.until(ExpectedConditions.elementToBeClickable(logInBtn)).click();
     }
 }
-
-

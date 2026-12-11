@@ -25,16 +25,9 @@ public class CartPage extends PageBase{
     	clickButton(PlaceOrderBtn);
     }
 	public boolean isProductInCart(String productName) { 
-        // Build the locator dynamically using the provided product name
         By productTitle = By.xpath("//td[text()='" + productName + "']");
-        try {
-            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(7));
-            wait.until(ExpectedConditions.visibilityOfElementLocated(productTitle));
-            return true;
-        } catch (Exception e) {
-            // If the element isn't found/visible within the timeout, return false
-            return false;
-        }
-        
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(productTitle));
+        return true;
     }
 }

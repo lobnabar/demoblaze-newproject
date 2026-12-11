@@ -25,7 +25,7 @@ Sending a contact message
 Viewing the About Us section
 **Technologies**
 Technology	Purpose
-Java 17	Programming language
+Java 25	Programming language
 Selenium 4.40.0	Browser automation
 TestNG 7.11.0	Test execution and assertions
 WebDriverManager 6.3.4	Browser driver management
@@ -35,7 +35,7 @@ Apache Commons IO	File utilities
 **Prerequisites**
 Before running the project, install:
 
-Java JDK 17 or newer
+Java JDK 25 or newer
 Apache Maven
 Google Chrome
 An IDE such as Eclipse or IntelliJ IDEA
